@@ -1,0 +1,503 @@
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mimi's Salon </title>
+        <style>/* Basic Reset & Font Imports */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #A0522D; /* Sienna */
+    --secondary-color: #EED2BE; /* Light peach */
+    --accent-color: #F8F8F8;
+    --dark-color: #2D2D2D;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--dark-color);
+    background-color: var(--accent-color);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+h1 { font-size: 4rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.5rem; }
+
+.text-center { text-align: center; }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1555543026-b9242b5d4b8e?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content {
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+.hero p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.cta-button.primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.cta-button.primary:hover {
+    background-color: #8B4513; /* Darker Sienna */
+    transform: scale(1.05);
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Sections */
+.section-container {
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* About Section */
+#about .content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+#about .text-content {
+    flex: 1;
+}
+
+#about .image-content {
+    flex: 1;
+}
+
+#about img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Services Section */
+#services {
+    background: linear-gradient(rgba(238, 210, 190, 0.8), rgba(238, 210, 190, 0.8)), url('https://images.unsplash.com/photo-1582294154378-f71694f41b31?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.service-item {
+    background-color: #fff;
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Testimonials Section */
+#testimonials .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial-item {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.testimonial-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 3px solid var(--primary-color);
+}
+
+.testimonial-item p {
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.testimonial-item h4 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Contact Section */
+#contact .location-text a {
+    color: var(--primary-color); /* Make link color match primary */
+    text-decoration: none; /* Remove underline */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+#contact .location-text a:hover {
+    color: #8B4513; /* Darker Sienna on hover */
+    text-decoration: underline;
+}
+
+#contact .map-container {
+    margin: 2rem auto;
+    max-width: 800px; /* Max width for the map */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+#contact .live-map {
+    width: 100%;
+    height: 400px; /* Fixed height for the map */
+    border: 0;
+}
+
+#contact .contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+#contact p:last-of-type {
+    margin-bottom: 1.5rem; /* Add some space between location and buttons */
+}
+
+#contact p i {
+    margin-right: 0.5rem;
+}
+
+.contact-buttons i {
+    margin-right: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: #fff;
+    text-align: center;
+    padding: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-left: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Animations */
+.fade-in-up {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.fade-in-up-delay {
+    animation: fadeInUp 1s 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.5, 0, 0, 1), transform 1s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    #about .content-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: 4rem;
+    }
+    #contact .live-map {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    .hero p {
+        font-size: 1.2rem;
+    }
+    .section-container {
+        padding: 4rem 1rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    .contact-buttons {
+        flex-direction: column;
+    }
+    .footer-content {
+        flex-direction: column;
+    }
+    .social-links {
+        margin-top: 1rem;
+    }
+    .social-links a {
+        margin: 0 0.75rem;
+    }
+    #contact .live-map {
+        height: 250px;
+    }
+}</style>
+      </head>
+      <body>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimi's Salon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Mimi's Salon</h1>
+            <p class="fade-in-up-delay">Elevating your style, one strand at a time.</p>
+            <a href="#services" class="cta-button fade-in-up-delay">Explore Our Services</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="section-container">
+            <div class="content-wrapper">
+                <div class="text-content reveal">
+                    <h2>About Mimi's Salon</h2>
+                    <p>
+                        At <b>Mimi's Salon</b>, we believe a great hairstyle is more than just a look—it's a form of self-expression. As a seasoned stylist, I am dedicated to creating beautiful, personalized looks that highlight your unique personality and style. Using only the highest quality products and techniques, I ensure every visit is a luxurious and rejuvenating experience.
+                    </p>
+                    <p>
+                        Owner's Full Name: <b>Ndula Mirrielle</b>.<br>
+                        Lives just behind Catholic Church in mboukang Babungo.
+                    </p>
+                </div>
+                <div class="image-content reveal">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1780&auto=format&fit=crop" alt="A stylist working on a client's hair in a modern, elegant salon setting.">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section-container">
+            <div class="content-wrapper text-center">
+                <h2 class="reveal">Our Signature Services</h2>
+                <div class="services-grid">
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-cut"></i></div>
+                        <h3>Precision Haircuts</h3>
+                        <p>Tailored haircuts designed to frame your face and suit your lifestyle, from classic bobs to modern, textured cuts.</p>
+                    </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-palette"></i></div>
+                        <h3>Expert Color</h3>
+                        <p>Whether you're looking for balayage, highlights, or a complete color refresh, we use premium color lines for vibrant, lasting results.</p>
+                    </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-spa"></i></div>
+                        <h3>Restorative Treatments</h3>
+                        <p>Revitalize and nourish your hair with deep conditioning, keratin, and other specialized treatments for ultimate health and shine.</p>
+                    </div>
+                    <div class="service-item reveal">
+                        <div class="service-icon"><i class="fas fa-star-of-life"></i></div>
+                        <h3>Event Styling</h3>
+                        <p>Stunning updos and elegant styling for weddings, proms, and any special occasion where you want to shine.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-container">
+            <div class="content-wrapper text-center">
+                <h2 class="reveal">What Our Clients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-item reveal">
+                        <img src="https://images.unsplash.com/photo-1619218533116-f050e7d91d91?q=80&w=2487&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A client with a fresh haircut and style.">
+                        <p>"Mimi is a true artist! My new haircut is perfect and she listened to exactly what I wanted. I've never felt this confident."</p>
+                        <h4>- Sarah L.</h4>
+                    </div>
+                    <div class="testimonial-item reveal">
+                        <img src="https://images.unsplash.com/photo-1669618444692-fe8b8d39fedc?q=80&w=2488&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A client showing off their new hair color.">
+                        <p>"I'm obsessed with my new balayage! The color is vibrant and my hair feels so healthy. I'll definitely be back."</p>
+                        <h4>- Jessica P.</h4>
+                    </div>
+                    <div class="testimonial-item reveal">
+                        <img src="https://images.unsplash.com/photo-1652717722070-1fd9a3d1d19e?q=80&w=2535&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A client with a beautiful updo.">
+                        <p>"My wedding updo was breathtaking. Mimi's attention to detail is incredible. I felt like a princess all day long."</p>
+                        <h4>- Emily R.</h4>
+                    </div>
+                    <div class="testimonial-item reveal">
+                        <img src="https://images.unsplash.com/photo-1650473841606-a701bb43d731?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE1fHx8ZW58MHx8fHx8" alt="A smiling client with a finished hair style.">
+                        <p>"The keratin treatment transformed my frizzy hair into silky smooth perfection. It's so easy to manage now. Highly recommend!"</p>
+                        <h4>- Chloe S.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-container">
+            <div class="content-wrapper text-center">
+                <h2 class="reveal">Book Your Appointment</h2>
+                <p class="reveal">Ready for a transformation? Contact us today to schedule your personalized salon experience.</p>
+                <p class="reveal location-text"><i class="fas fa-map-marker-alt"></i> Located at: <a href="https://www.google.com/maps/search/?api=1&query=Mboukang+Babungo,+Ngoketunjia,+Cameroon" target="_blank" rel="noopener noreferrer">Mboukang Babungo, Ngoketunjia, Cameroon</a></p>
+                <div class="map-container reveal">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15777.67156943003!2d10.16529685!3d5.89531535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10557c6b4459f8ed%3A0xf6a6c4b281b3d5b2!2sBabungo!5e0!3m2!1sen!2scm!4v1701388800000!5m2!1sen!2scm"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" class="live-map"></iframe>
+                </div>
+                <div class="contact-buttons reveal">
+                    <a href="tel:+237682704396" class="cta-button primary"><i class="fas fa-phone"></i> Call Now</a>
+                    <a href="https://wa.me/237682704396?text=Hello Mimi, I would like to book an appointment." class="cta-button secondary" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Mimi's Salon. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
+        <script>// This script handles the fade-in-on-scroll animations.
+// It detects when an element with the 'reveal' class enters the viewport
+// and adds the 'visible' class to trigger the animation.
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});</script>
+      </body>
+      </html>
+    
